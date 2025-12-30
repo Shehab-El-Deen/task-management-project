@@ -1,0 +1,135 @@
+/* Container */
+.filter-bar{
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e6e9ee;
+    border-radius: 10px;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.search-control {
+ position: relative;
+ display: inline-block;
+}
+
+.clear-btn {
+ position: absolute;
+ right: 10px;
+ top: 50%;
+ transform: translateY(-50%);
+ background: transparent;
+ border: none;
+ font-size: 16px;
+ color: #64748b;
+ cursor: pointer;
+}
+
+.filter-bar input[type="text"]{
+    /* flex: 1; */
+    width: 70%;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #e6e9ee;
+    border-radius: 8px;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.filter-bar input::placeholder{
+    color: #64748b;
+    opacity: 1;
+}
+
+.filter-bar input:focus{
+    outline: none;
+    border-color: #1f6feb;
+}
+
+.filter-bar .button-group{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: 12px;
+}
+
+.filter-bar .dropdown-wrap{
+    position: relative;
+}
+
+.filter-bar .dropdown-menu{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 160px;
+    background: #ffffff;
+    border: 1px solid #e6e9ee;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+    padding: 6px 0;
+    z-index: 50;
+    list-style: none;
+    margin: 0;
+}
+.filter-bar .dropdown-menu li{
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #334155;
+}
+.filter-bar .dropdown-menu li:hover{ background: #f3f6fb; }
+.filter-bar .dropdown-menu li.selected{ font-weight: 700; color: #0f1724; }
+
+.filter-bar .button-group button{
+    border: 1px solid #e6e9ee;
+    background: #ffffff;
+    color: #515e6f;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+
+}
+.filter-bar .button-group button:focus{
+    border-color: #1f6feb;
+    outline: none !important;
+}
+
+
+.filter-bar .button-group .dd-button::after{
+    content: "▾";
+    font-size: 25px;
+    color: #64748b;
+    margin-left: 6px;
+}
+
+.filter-bar .button-group .dd-button:hover{
+    background: #f3f6fb;
+}
+
+#new-task-btn{
+    background: #1f6feb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.filter-bar .button-group .dd-button:hover{
+    background: #f3f6fb;
+}
+
+
+.filter-bar .button-group button:focus,
+.filter-bar .button-group button:focus-visible{
+    outline: 2px solid #cfe3ff;
+    outline-offset: 2px;
+}

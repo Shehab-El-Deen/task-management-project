@@ -1,0 +1,55 @@
+<div class="filter-bar">
+    <input
+      type="text"
+      [(ngModel)]="searchTask"
+      (ngModelChange)="filterTasks()"
+      placeholder="Filter tasks..."
+      aria-label="Filter tasks"
+    />
+  <div class="button-group">
+
+    <div class="dropdown-wrap">
+      <button
+        type="button"
+        class="dd-button"
+        (click)="togglePriority()"
+        aria-haspopup="listbox"
+        [attr.aria-expanded]="showPriorityDropdown"
+      >
+        {{ selectedPriority }}
+      </button>
+      @if (showPriorityDropdown) {
+      <ul role="listbox" class="dropdown-menu">
+        @for (p of priorities; track p) {
+        <li role="option" (click)="selectPriority(p)" [class.selected]="p === selectedPriority">
+          {{ p }}
+        </li>
+        }
+      </ul>
+      }
+    </div>
+
+    <div class="dropdown-wrap">
+      <button
+        type="button"
+        class="dd-button"
+        (click)="toggleCategory()"
+        aria-haspopup="listbox"
+        [attr.aria-expanded]="showCategoryDropdown"
+      >
+        {{ selectedCategory }}
+      </button>
+      @if (showCategoryDropdown) {
+      <ul role="listbox" class="dropdown-menu">
+        @for (c of categories; track c) {
+        <li role="option" (click)="selectCategory(c)" [class.selected]="c === selectedCategory">
+          {{ c }}
+        </li>
+        }
+      </ul>
+      }
+    </div>
+
+    <button type="button" id="new-task-btn" (click)="newTask.emit()">+ New Task</button>
+  </div>
+</div>

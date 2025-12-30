@@ -1,0 +1,206 @@
+.task-form-container {
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 1000;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.task-form-container.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-form-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 0;
+}
+
+.task-form-card {
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 10px;
+    padding: 20px;
+    width: 500px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    box-sizing: border-box;
+    gap: 18px;;
+}
+
+/* Header */
+.task-form-card .task-form-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.task-form-card h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.task-form-card .close-btn {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.task-form-card .close-btn:hover {
+    background-color: #dee1e6;
+    color: #374151;
+}
+
+.task-form-card
+
+.task-form-card > div {
+    margin-bottom: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-form-card .form-row {
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#dd{
+    display: flex;
+    justify-content: space-between;
+}
+
+.task-form-card input[type="text"],
+.task-form-card textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+.task-form-card input[type="text"]:focus,
+.task-form-card textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.task-form-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.task-form-card label {
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+
+.task-form-card .form-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.task-form-card .form-actions button {
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.task-form-card .form-actions button.save-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+.task-form-card .form-actions button.save-btn:hover {
+    background-color: #1e40af;
+}
+
+
+.task-form-card .dropdown-wrap{
+    position: relative;
+}
+
+.task-form-card .dropdown-menu{
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 160px;
+    background: #ffffff;
+    border: 1px solid #e6e9ee;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+    padding: 6px 0;
+    z-index: 50;
+    list-style: none;
+    margin: 0;
+}
+.task-form-card .dropdown-menu li{
+    padding: 8px 12px;
+    cursor: pointer;
+    color: #334155;
+}
+.task-form-card .dropdown-menu li:hover{ background: #f3f6fb; }
+.task-form-card .dropdown-menu li.selected{ font-weight: 700; color: #0f1724; }
+
+.task-form-card #dd button{
+    border: 1px solid #e6e9ee;
+    background: #ffffff;
+    color: #515e6f;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+
+}
+.task-form-card #dd button:focus{
+    border-color: #1f6feb;
+    outline: none !important;
+}
+
+
+.task-form-card #dd .dd-button::after{
+    content: "▾";
+    font-size: 25px;
+    color: #64748b;
+    margin-left: 6px;
+}
+
+#dd.form-row {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+#dd .priority-container,
+#dd .category-container {
+    /* flex: 1; */
+    display: flex;
+    /* width: 100%; */
+    align-items: center;
+    gap: 20px;
+}
+#dd .category-container label{
+    margin-right: 20px;
+}

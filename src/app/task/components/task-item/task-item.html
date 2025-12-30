@@ -1,0 +1,47 @@
+<div
+    class="task-item"
+    role="article"
+    aria-label="Task item"
+>
+    <header class="task-header task-row">
+        <button
+            type="button"
+            class="checkbox"
+            role="checkbox"
+            [class.checked]="completed"
+            [attr.aria-checked]="completed"
+            aria-label="Toggle task complete"
+            (click)="toggleCompleted()"
+        ></button>
+        <div class="task-content">
+            <h3 class="task-title">{{title}}</h3>
+            <p class="task-desc">
+                {{description}}
+            </p>
+        </div>
+        <div class="task-actions">
+            <button
+                type="button"
+                class="btn btn-icon btn-edit"
+                title="Edit task"
+                aria-label="Edit task"
+                aria-pressed="false"
+                (click)="onEdit()"
+            >
+                ✏️
+            </button>
+            <button
+                type="button"
+                class="btn btn-icon btn-delete trash-btn"
+                title="Delete task"
+                (click)="onDelete()"
+            >
+                🗑️
+            </button>
+        </div>
+    </header>
+    <footer class="task-meta">
+        <span class="task-priority tag">{{priority}}</span>
+        <span class="task-category tag">{{category}}</span>
+    </footer>
+</div>

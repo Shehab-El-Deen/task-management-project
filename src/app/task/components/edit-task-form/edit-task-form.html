@@ -1,0 +1,60 @@
+<div class="task-form-container" [class.open]="visible">
+  <div class="task-form-card">
+    <div class="task-form-header">
+      <h2>Edit Task</h2>
+      <button type="button" class="close-btn" aria-label="Close" (click)="close.emit()">✖</button>
+    </div>
+    <div class="form-row">
+      <label for="title">Title:</label>
+      <input id="title" type="text" [value]="title" (input)="title = $any($event.target).value" />
+    </div>
+    <div class="form-row" id="dd">
+      <div class="priority-container">
+        <label for="Priority">Priority:</label>
+        <div class="dropdown-wrap">
+          <button
+            type="button"
+            class="dd-button"
+            (click)="togglePriority()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="showPriorityDropdown"
+          >
+            {{ selectedPriority }}
+          </button>
+          <ul *ngIf="showPriorityDropdown" role="listbox" class="dropdown-menu">
+            <li *ngFor="let p of priorities" role="option" (click)="selectPriority(p)" [class.selected]="p === selectedPriority">
+              {{ p }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="category-container">
+        <div class="dropdown-wrap">
+          <label for="Category">Category:</label>
+          <button
+            type="button"
+            class="dd-button"
+            (click)="toggleCategory()"
+            aria-haspopup="listbox"
+            [attr.aria-expanded]="showCategoryDropdown"
+          >
+            {{ selectedCategory }}
+          </button>
+          <ul *ngIf="showCategoryDropdown" role="listbox" class="dropdown-menu">
+            <li *ngFor="let c of categories" role="option" (click)="selectCategory(c)" [class.selected]="c === selectedCategory">
+              {{ c }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="description">Description:</label>
+      <textarea id="description" (input)="description = $any($event.target).value">{{description}}</textarea>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="close.emit()">Cancel</button>
+      <button type="button" class="save-btn" (click)="save()">Save Task</button>
+    </div>
+  </div>
+</div>
